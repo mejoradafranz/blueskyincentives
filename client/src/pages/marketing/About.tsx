@@ -1,6 +1,7 @@
 import { Hero } from "../../components/marketing/Hero";
 import { Section } from "../../components/marketing/Section";
 import { FeatureCard } from "../../components/marketing/FeatureCard";
+import { usePageTitle } from "../../hooks/usePageTitle";
 
 const VALUES = [
   {
@@ -26,6 +27,7 @@ const VALUES = [
 ];
 
 export function About() {
+  usePageTitle("About Us");
   return (
     <>
       <Hero

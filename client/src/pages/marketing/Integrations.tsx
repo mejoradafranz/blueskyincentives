@@ -3,6 +3,7 @@ import { Hero } from "../../components/marketing/Hero";
 import { Section } from "../../components/marketing/Section";
 import { FeatureCard } from "../../components/marketing/FeatureCard";
 import { Button } from "../../components/ui/Button";
+import { usePageTitle } from "../../hooks/usePageTitle";
 
 const CATEGORIES = [
   {
@@ -28,6 +29,7 @@ const CATEGORIES = [
 ];
 
 export function Integrations() {
+  usePageTitle("Integrations");
   return (
     <>
       <Hero

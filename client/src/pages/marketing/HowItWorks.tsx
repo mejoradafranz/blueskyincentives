@@ -1,6 +1,7 @@
 import { Hero } from "../../components/marketing/Hero";
 import { Section } from "../../components/marketing/Section";
 import { StepList } from "../../components/marketing/StepList";
+import { usePageTitle } from "../../hooks/usePageTitle";
 
 const ADMIN_STEPS = [
   {
@@ -41,6 +42,7 @@ const EMPLOYEE_STEPS = [
 ];
 
 export function HowItWorks() {
+  usePageTitle("How It Works");
   return (
     <>
       <Hero

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Hero } from "../../components/marketing/Hero";
+import { usePageTitle } from "../../hooks/usePageTitle";
 import { Section } from "../../components/marketing/Section";
 import { Button } from "../../components/ui/Button";
 import { ApiError } from "../../api/client";
@@ -7,6 +8,7 @@ import * as contactApi from "../../api/contact";
 import "./Contact.css";
 
 export function Contact() {
+  usePageTitle("Contact Us");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");

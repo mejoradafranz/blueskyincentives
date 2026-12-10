@@ -1,6 +1,8 @@
 import { Hero } from "../../components/marketing/Hero";
 import { Section } from "../../components/marketing/Section";
 import { PricingCard } from "../../components/marketing/PricingCard";
+import { PricingPlans } from "../../components/marketing/PricingPlans";
+import { usePageTitle } from "../../hooks/usePageTitle";
 
 const TIERS = [
   {
@@ -38,15 +40,21 @@ const TIERS = [
 ];
 
 export function Pricing() {
+  usePageTitle("Pricing");
   return (
     <>
       <Hero
         eyebrow="Pricing"
         title="Pricing that scales with your program."
-        subtitle="Every plan includes the full platform — admin portal, employee portal, and rewards catalog. Reach out for a quote."
+        subtitle="Every plan includes the full platform — admin portal, employee portal, and rewards catalog."
       />
 
-      <Section>
+      <PricingPlans />
+
+      <Section
+        title="Compare Plan Tiers"
+        subtitle="Every tier runs on the same membership pricing above — the difference is scale."
+      >
         <div className="pricing-grid">
           {TIERS.map((tier) => (
             <PricingCard key={tier.name} {...tier} />

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ImageHero } from "../../components/marketing/ImageHero";
+import { usePageTitle } from "../../hooks/usePageTitle";
 import { Section } from "../../components/marketing/Section";
 import { FeatureCard } from "../../components/marketing/FeatureCard";
 import { PricingPlans } from "../../components/marketing/PricingPlans";
@@ -151,6 +152,7 @@ const FAQS: { question: string; answer: string | null }[] = [
 ];
 
 export function Automotive() {
+  usePageTitle("Incentives for Automotive Dealers");
   return (
     <>
       <ImageHero

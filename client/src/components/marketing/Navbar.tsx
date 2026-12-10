@@ -12,8 +12,8 @@ const LINKS_BEFORE = [
 
 const LINKS_AFTER = [{ to: "/integrations", label: "Integrations" }];
 
-const CALL_NUMBER = "+15551234567";
-const CALL_NUMBER_DISPLAY = "(555) 123-4567";
+const CALL_NUMBER = "+16198154181";
+const CALL_NUMBER_DISPLAY = "1-619-815-4181";
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);

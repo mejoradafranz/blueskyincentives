@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
 import { Button } from "../../components/ui/Button";
+import { usePageTitle } from "../../hooks/usePageTitle";
 
 export function NotFound() {
+  usePageTitle("Page Not Found");
   return (
     <div
       className="container"

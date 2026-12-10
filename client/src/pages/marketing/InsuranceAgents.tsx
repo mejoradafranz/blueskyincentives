@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ImageHero } from "../../components/marketing/ImageHero";
+import { usePageTitle } from "../../hooks/usePageTitle";
 import { Section } from "../../components/marketing/Section";
 import { FeatureCard } from "../../components/marketing/FeatureCard";
 import { CheckIcon } from "../../components/marketing/CheckIcon";
@@ -192,6 +193,7 @@ const FAQS: { question: string; answer: string | null }[] = [
 ];
 
 export function InsuranceAgents() {
+  usePageTitle("Incentives for Insurance Agents");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (

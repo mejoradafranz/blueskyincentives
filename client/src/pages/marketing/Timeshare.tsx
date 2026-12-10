@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ImageHero } from "../../components/marketing/ImageHero";
 import { Section } from "../../components/marketing/Section";
 import { CheckIcon } from "../../components/marketing/CheckIcon";
+import { usePageTitle } from "../../hooks/usePageTitle";
 import { UserIcon, CalendarIcon, PresentationIcon } from "../../components/marketing/JourneyIcons";
 import { DiamondIcon } from "../../components/marketing/DiamondIcon";
 import { TrendUpIcon } from "../../components/marketing/TrendUpIcon";
@@ -12,12 +13,14 @@ import { MoneyBackGuarantee } from "../../components/marketing/MoneyBackGuarante
 import {
   StatsGrid,
   ClosingNote,
+  DisclaimerNote,
   GuaranteeNote,
   VideoPlaceholder,
   ImagePlaceholder,
-  GalleryPlaceholder,
+  Gallery,
   MediaFrame,
   StackedPoints,
+  PriceComparison,
   ChecklistTwoColumn,
   FaqAccordion,
 } from "../../components/marketing/IndustryPageKit";
@@ -25,6 +28,83 @@ import { Button } from "../../components/ui/Button";
 import heroTimeshareImage from "../../assets/hero-timeshare.jpg";
 import manifestNameImage from "../../assets/timeshare-manifest-name.jpg";
 import householdChairImage from "../../assets/timeshare-household-chair.jpg";
+import beforeAfterOfferImage from "../../assets/timeshare-before-after-offer.png";
+import smartDeviceImage from "../../assets/incentives/smart-device-vouchers.jpg";
+import diningImage from "../../assets/incentives/dining-certificates.jpg";
+import airfareHotelImage from "../../assets/incentives/airfare-hotel-stays.jpg";
+import resortImage from "../../assets/incentives/resort-stays.jpg";
+import hotelSavingsImage from "../../assets/incentives/hotel-savings.jpg";
+import cruiseImage from "../../assets/incentives/cruise-certificates.jpg";
+import fourWaysOwnershipJourneyImage from "../../assets/timeshare-four-ways-ownership-journey.png";
+import campaignFlowImage from "../../assets/timeshare-campaign-flow.png";
+import addedValueImage from "../../assets/timeshare-added-value.png";
+
+const INCENTIVE_GALLERY = [
+  { src: smartDeviceImage, alt: "Smart-Device Vouchers" },
+  { src: diningImage, alt: "Dining Certificates" },
+  { src: airfareHotelImage, alt: "Airfare + Hotel Stays" },
+  { src: resortImage, alt: "Resort Stays" },
+  { src: hotelSavingsImage, alt: "Hotel Savings" },
+  { src: cruiseImage, alt: "Cruise Certificates" },
+];
+
+const INCENTIVE_LADDER_STEPS = [
+  {
+    step: "Step 1",
+    commitment: "Low commitment",
+    title: "Initial response / tour interest",
+    description: "A lower-friction incentive that makes raising a hand and picking a date worth doing.",
+    options: ["$100 Dining Certificate", "$100 Hotel Savings Card"],
+    images: [
+      { src: diningImage, alt: "$100 Dining Certificate" },
+      { src: hotelSavingsImage, alt: "$100 Hotel Savings Card" },
+    ],
+  },
+  {
+    step: "Step 2",
+    commitment: "Real time invested",
+    title: "Completed presentation",
+    description: "A more meaningful incentive tied to attending and completing the presentation.",
+    options: ["Higher-value Dining or Hotel Savings", "Smart Device Voucher"],
+    images: [
+      { src: diningImage, alt: "Higher-value Dining or Hotel Savings" },
+      { src: smartDeviceImage, alt: "Smart Device Voucher" },
+    ],
+  },
+  {
+    step: "Step 3",
+    commitment: "Major purchase decision",
+    title: "Ownership / major commitment",
+    description: "Higher-perceived-value travel added to the ownership offer instead of a price cut.",
+    options: ["Airfare Plus Hotel Stay Certificate", "Resort Stay Voucher"],
+    images: [
+      { src: airfareHotelImage, alt: "Airfare Plus Hotel Stay Certificate" },
+      { src: resortImage, alt: "Resort Stay Voucher" },
+    ],
+  },
+  {
+    step: "Step 4",
+    commitment: "Existing relationship",
+    title: "Owner upgrade / referral",
+    description: "Appreciation and travel-related rewards that make upgrades and introductions feel earned.",
+    options: ["4-Night Cruise Certificate", "Resort Stay Voucher"],
+    images: [
+      { src: cruiseImage, alt: "4-Night Cruise Certificate" },
+      { src: resortImage, alt: "Resort Stay Voucher" },
+    ],
+  },
+];
+
+const SUGGESTED_PAIRINGS = [
+  { title: "$100 Dining", description: "Suggested for qualified inquiry and initial response." },
+  { title: "$200 Hotel Savings", description: "Another approachable option for early tour interest." },
+  { title: "Airfare Plus Hotel", description: "Suggested for completing a scheduled preview." },
+  { title: "7-Night Resort Stay", description: "Suggested added value around an ownership decision." },
+  {
+    title: "Cruise Certificate",
+    description: "Suggested for a relevant past-guest or owner re-engagement moment.",
+  },
+];
 
 const STATS = [
   { value: "20+", label: "Years In Business" },
@@ -133,6 +213,33 @@ const FOUR_WAYS_OPERATORS = [
   },
 ];
 
+const OWNER_RELATIONSHIP_STAGES = [
+  {
+    mark: "01",
+    label: "Attract",
+    description: "Give a qualified resort prospect a clearer reason to respond and choose a preview date.",
+    pairing: "$100 Dining Certificate or $200 Hotel Savings Card.",
+  },
+  {
+    mark: "02",
+    label: "Encourage Attendance",
+    description: "Carry a meaningful experience through the invitation, confirmation, and completed-preview moment.",
+    pairing: "Airfare Plus Hotel Stay Certificate.",
+  },
+  {
+    mark: "03",
+    label: "Support the Decision",
+    description: "Add perceived value around the ownership experience without turning the presentation into a price cut.",
+    pairing: "7-Night Resort Stay Voucher.",
+  },
+  {
+    mark: "04",
+    label: "Reconnect",
+    description: "Give a past guest or owner a fresh reason to engage with a relevant invitation or appreciation campaign.",
+    pairing: "4-Night Cruise Certificate.",
+  },
+];
+
 const RETENTION_WAYS = [
   {
     mark: "1",
@@ -183,6 +290,7 @@ const FAQS: { question: string; answer: string | null }[] = [
 ];
 
 export function Timeshare() {
+  usePageTitle("Incentives for Timeshare & Vacation Ownership");
   return (
     <>
       <ImageHero
@@ -501,12 +609,104 @@ export function Timeshare() {
       </Section>
 
       <Section
-        id="timeshare-video"
-        eyebrow="Timeshare Video"
-        title="See How Timeshare & Vacation Ownership Teams Can Use Blue Sky Incentives"
-        subtitle="See how sales teams use incentives around tour attendance, closings, upgrades and owner referrals."
+        eyebrow="The Incentive Ladder"
+        title="Bigger Asks Deserve Bigger Perceived Value."
+        subtitle="Lead / tour → show → sale → owner growth. As the household commits more, the incentive can carry more perceived value. These are directional examples, not fixed rules — operators build their own ladder."
       >
-        <VideoPlaceholder />
+        <div style={{ display: "grid", gap: 20 }}>
+          {INCENTIVE_LADDER_STEPS.map((step) => (
+            <div
+              key={step.step}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                flexWrap: "wrap",
+                gap: 24,
+                background: "var(--color-surface)",
+                border: "1px solid var(--color-border)",
+                borderRadius: "var(--radius-lg)",
+                padding: "24px 28px",
+              }}
+            >
+              <div style={{ flex: "1 1 320px" }}>
+                <div
+                  style={{
+                    fontSize: "0.75rem",
+                    fontWeight: 700,
+                    letterSpacing: "0.04em",
+                    textTransform: "uppercase",
+                    color: "var(--color-primary)",
+                    marginBottom: 8,
+                  }}
+                >
+                  {step.step} &middot; {step.commitment}
+                </div>
+                <h3 style={{ margin: "0 0 8px", fontSize: "1.1rem" }}>{step.title}</h3>
+                <p style={{ margin: "0 0 12px", color: "var(--color-text-muted)", fontSize: "0.92rem", lineHeight: 1.55 }}>
+                  {step.description}
+                </p>
+                <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 4 }}>
+                  {step.options.map((option) => (
+                    <li key={option} style={{ fontSize: "0.88rem", fontWeight: 600, color: "var(--color-text)" }}>
+                      {option}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div style={{ display: "flex", gap: 10, flexShrink: 0 }}>
+                {step.images.map((image) => (
+                  <img
+                    key={image.alt}
+                    src={image.src}
+                    alt={image.alt}
+                    style={{
+                      width: 78,
+                      height: 104,
+                      objectFit: "cover",
+                      objectPosition: "bottom",
+                      borderRadius: "var(--radius-md)",
+                      border: "1px solid var(--color-border)",
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section
+        id="timeshare-before-after"
+        eyebrow="Before / After the Offer"
+        title="Same Resort Preview. A Clearer Reason to Attend."
+      >
+        <MediaFrame
+          src={beforeAfterOfferImage}
+          alt="Before and after: the same resort preview invitation, now confirmed and paired with a $200 Hotel Savings Card from Blue Sky Incentives"
+        />
+        <PriceComparison
+          before={{
+            badge: "Before",
+            value: "Resort Preview Invitation",
+            points: [
+              "The destination creates initial curiosity",
+              "The household is asked to reserve meaningful time",
+              "Another reminder may not be enough to protect attendance",
+            ],
+            closing: "The preview has value, but the next step is easy to postpone.",
+          }}
+          after={{
+            badge: "With Blue Sky Incentives",
+            value: "Preview Invitation + Matched Experience",
+            points: [
+              "Add a $200 Hotel Savings Card to the completed-preview moment",
+              "Carry the same offer through confirmation and reminder messages",
+              "Keep the ownership presentation and resort experience unchanged",
+            ],
+            closing: "Same preview. A more memorable reason to keep the appointment.",
+          }}
+        />
         <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap", marginTop: 32 }}>
           <Link to="/contact">
             <Button>Start Risk-Free</Button>
@@ -515,6 +715,133 @@ export function Timeshare() {
             <Button variant="secondary">Speak With an Incentive Strategist</Button>
           </Link>
         </div>
+      </Section>
+
+      <Section
+        tone="subtle"
+        eyebrow="Incentives"
+        title="Use the Right Incentive for the Right Prospect Conversation"
+        subtitle="Different tour, closing, upgrade and referral campaigns can use different incentive types and values. Blue Sky Incentives supplies and fulfills the incentives."
+      >
+        <Gallery items={INCENTIVE_GALLERY} />
+        <ul
+          style={{
+            listStyle: "none",
+            margin: "40px auto 0",
+            padding: 0,
+            display: "grid",
+            gap: 16,
+            maxWidth: 640,
+          }}
+        >
+          {SUGGESTED_PAIRINGS.map((pairing) => (
+            <li key={pairing.title}>
+              <span style={{ fontWeight: 700, color: "var(--color-text)" }}>{pairing.title}</span>
+              <span style={{ color: "var(--color-text-muted)" }}> — {pairing.description}</span>
+            </li>
+          ))}
+        </ul>
+        <DisclaimerNote>
+          These are suggested pairings, not fixed rules. Mix and match Blue Sky Incentives to fit
+          your audience, campaign, timing, and economics.
+        </DisclaimerNote>
+        <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap", marginTop: 32 }}>
+          <Link to="/contact">
+            <Button>Start Risk-Free</Button>
+          </Link>
+          <a href="#timeshare-before-after">
+            <Button variant="secondary">See the Before &amp; After</Button>
+          </a>
+        </div>
+      </Section>
+
+      <Section
+        eyebrow="4 Ways to Use Blue Sky Incentives"
+        title="Use Incentives Across Every Stage of the Owner Relationship."
+        subtitle="Use a distinct experience at each stage rather than repeating one offer everywhere."
+      >
+        <div className="feature-grid">
+          {OWNER_RELATIONSHIP_STAGES.map((stage) => (
+            <div key={stage.label} className="feature-card">
+              <div className="feature-card__mark" aria-hidden="true">
+                {stage.mark}
+              </div>
+              <h3 className="feature-card__title">{stage.label}</h3>
+              <p className="feature-card__description">{stage.description}</p>
+              <p
+                style={{
+                  margin: "14px 0 0",
+                  paddingTop: 14,
+                  borderTop: "1px solid var(--color-border)",
+                  fontSize: "0.85rem",
+                  fontStyle: "italic",
+                  color: "var(--color-primary)",
+                }}
+              >
+                Suggested pairing: {stage.pairing}
+              </p>
+            </div>
+          ))}
+        </div>
+        <div style={{ marginTop: 40 }}>
+          <MediaFrame
+            src={fourWaysOwnershipJourneyImage}
+            alt="Four ways to use incentives across the ownership journey: Attract with a dining or hotel savings certificate, Show with an airfare plus hotel stay certificate, Welcome with a 7-night resort stay, and Reconnect with a 4-night cruise"
+          />
+        </div>
+      </Section>
+
+      <Section
+        eyebrow="Blue Sky Incentives Tools for Your Team"
+        title="Build and Distribute Distinct Campaigns for Every Preview Stage"
+        subtitle="Create separate inquiry, attendance, ownership, and re-engagement campaigns, then put each offer into the channels your resort team already uses."
+      >
+        <MediaFrame
+          src={campaignFlowImage}
+          alt="Operator creates campaign, distributes it by email, SMS, QR code and landing page, and drives results: tour bookings paired with a $200 Hotel Savings Card, completed presentations paired with Airfare + Hotel Stay, and owner appreciation paired with a 4-Night Cruise Certificate"
+        />
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+            gap: 32,
+            marginTop: 40,
+          }}
+        >
+          <div>
+            <h3 style={{ margin: "0 0 10px", fontSize: "1.1rem" }}>Campaign Distribution</h3>
+            <p style={{ margin: 0, color: "var(--color-text-muted)", fontSize: "0.95rem", lineHeight: 1.6 }}>
+              Use email, SMS, landing links, QR codes, printable materials, and website placements
+              across prospect and owner touchpoints.
+            </p>
+          </div>
+          <div>
+            <h3 style={{ margin: "0 0 10px", fontSize: "1.1rem" }}>Certificate Supply and Fulfillment</h3>
+            <p style={{ margin: 0, color: "var(--color-text-muted)", fontSize: "0.95rem", lineHeight: 1.6 }}>
+              Your team creates the campaign and leads the relationship. Blue Sky Incentives
+              supplies the certificate and manages redemption and fulfillment.
+            </p>
+          </div>
+        </div>
+        <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap", marginTop: 32 }}>
+          <Link to="/contact">
+            <Button>Start Risk-Free</Button>
+          </Link>
+          <Link to="/contact">
+            <Button variant="secondary">Speak With an Incentive Strategist</Button>
+          </Link>
+        </div>
+      </Section>
+
+      <Section
+        eyebrow="Added Value"
+        title="Strengthen the Experience Without Discounting Ownership"
+        subtitle="Keep the resort, usage experience, ownership details, and sales conversation central. The incentive is a separate value layer around the next step."
+      >
+        <MediaFrame
+          src={addedValueImage}
+          alt="A price-only response pairs a resort ownership proposal with a discount tag; with Blue Sky Incentives, the same ownership proposal keeps its terms clear and adds a 7-Night Resort Stay certificate alongside it instead"
+        />
       </Section>
 
       <Section
@@ -540,31 +867,6 @@ export function Timeshare() {
         eyebrow="The Multiple-Resort Problem"
         title="When Every Resort Is Competing for the Same Prospect, Your Offer Matters."
         subtitle="One inquiry can put your resort in competition with several others in the same market. If every resort offers a similar tour gift, you need another way to stand out."
-      >
-        <ImagePlaceholder />
-      </Section>
-
-      <Section
-        tone="subtle"
-        eyebrow="Incentives"
-        title="Use the Right Incentive for the Right Prospect Conversation"
-        subtitle="Different tour, closing, upgrade and referral campaigns can use different incentive types and values. Blue Sky Incentives supplies and fulfills the incentives."
-      >
-        <GalleryPlaceholder count={6} />
-        <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap", marginTop: 32 }}>
-          <Link to="/contact">
-            <Button>Start Risk-Free</Button>
-          </Link>
-          <a href="#timeshare-video">
-            <Button variant="secondary">Watch the Timeshare Video</Button>
-          </a>
-        </div>
-      </Section>
-
-      <Section
-        eyebrow="4 Ways to Use Blue Sky Incentives"
-        title="Use Incentives Across Every Stage of the Owner Relationship."
-        subtitle="Blue Sky Incentives isn't only a tour-gift tool. Teams can use incentives to generate tours, close more sales, drive upgrades and create more referral opportunities."
       >
         <ImagePlaceholder />
       </Section>

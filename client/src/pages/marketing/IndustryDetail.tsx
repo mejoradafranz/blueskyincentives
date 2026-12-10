@@ -4,10 +4,12 @@ import { Section } from "../../components/marketing/Section";
 import { FeatureCard } from "../../components/marketing/FeatureCard";
 import { Button } from "../../components/ui/Button";
 import { getIndustryBySlug } from "../../data/industries";
+import { usePageTitle } from "../../hooks/usePageTitle";
 
 export function IndustryDetail() {
   const { slug } = useParams<{ slug: string }>();
   const industry = getIndustryBySlug(slug);
+  usePageTitle(industry?.title);
 
   if (!industry) {
     return <Navigate to="/industries" replace />;

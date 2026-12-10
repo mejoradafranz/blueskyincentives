@@ -87,17 +87,6 @@ const AUTOMATION = [
   },
 ];
 
-const SUPER_AGENT_TAGS = [
-  "PDF Certificates",
-  "QR Codes",
-  "Email",
-  "SMS",
-  "Shareable Links",
-  "Web Banners",
-  "Sticky Bars",
-  "Pop-Ups",
-];
-
 export function DistributionTools() {
   return (
     <Section
@@ -132,27 +121,6 @@ export function DistributionTools() {
               {item.note && <p className="distribution__note">{item.note}</p>}
             </div>
           ))}
-        </div>
-      </div>
-
-      <div className="distribution__super-agent-wrap">
-        <div className="distribution__super-agent">
-          <span className="distribution__badge">Coming Soon!</span>
-          <h3 className="distribution__super-agent-title">Blue Sky Incentives AI Super Agent</h3>
-          <p className="distribution__super-agent-text">
-            Describe what you want to create in plain English—PDFs, QR codes, emails, SMS,
-            links, banners and pop-ups.
-          </p>
-          <p className="distribution__super-agent-text">
-            The Super Agent handles the setup for you.
-          </p>
-          <div className="distribution__tags">
-            {SUPER_AGENT_TAGS.map((tag) => (
-              <span key={tag} className="distribution__tag">
-                {tag}
-              </span>
-            ))}
-          </div>
         </div>
       </div>
     </Section>

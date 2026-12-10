@@ -47,8 +47,29 @@ export function createApp() {
     const __dirname = path.dirname(fileURLToPath(import.meta.url));
     const clientDist = path.join(__dirname, "../../client/dist");
     app.use(express.static(clientDist));
-    app.get(/^(?!\/api).*/, (_req, res) => {
-      res.sendFile(path.join(clientDist, "index.html"));
+
+    const KNOWN_STATIC_PATHS = new Set([
+      "/",
+      "/about",
+      "/programs",
+      "/industries",
+      "/integrations",
+      "/demo",
+      "/how-it-works",
+      "/pricing",
+      "/contact",
+      "/login",
+    ]);
+    const KNOWN_PREFIXES = ["/industries/", "/admin", "/portal", "/dashboard"];
+
+    function isKnownClientRoute(pathname: string) {
+      if (KNOWN_STATIC_PATHS.has(pathname)) return true;
+      return KNOWN_PREFIXES.some((prefix) => pathname.startsWith(prefix));
+    }
+
+    app.get(/^(?!\/api).*/, (req, res) => {
+      const status = isKnownClientRoute(req.path) ? 200 : 404;
+      res.status(status).sendFile(path.join(clientDist, "index.html"));
     });
   }
 

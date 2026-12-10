@@ -4,6 +4,7 @@ import { Section } from "../../components/marketing/Section";
 import { FeatureCard } from "../../components/marketing/FeatureCard";
 import { Button } from "../../components/ui/Button";
 import { INDUSTRIES } from "../../data/industries";
+import { usePageTitle } from "../../hooks/usePageTitle";
 
 const HOW_IT_WORKS = [
   {
@@ -30,6 +31,7 @@ const HOW_IT_WORKS = [
 ];
 
 export function Industries() {
+  usePageTitle("Industries");
   return (
     <>
       <Hero

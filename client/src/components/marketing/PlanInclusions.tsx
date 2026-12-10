@@ -10,13 +10,11 @@ const INCLUSIONS = [
   "Social campaign assets and promotional tools",
   "Landing Page Links and lead capture",
   "Native GoHighLevel App",
-  "Blue Sky Incentives AI Super Agent",
   "Email and SMS certificate delivery",
   "QR Code Certificates",
   "Printable PDF Certificates",
   "Website banners, pop-ups and sticky bars",
   "Zapier and API integration",
-  "Blue Sky Incentives mobile-app access",
   "Support and onboarding resources",
 ];
 

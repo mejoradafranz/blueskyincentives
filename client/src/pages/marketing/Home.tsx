@@ -8,11 +8,8 @@ import { GrowthWays } from "../../components/marketing/GrowthWays";
 import { GetStarted } from "../../components/marketing/GetStarted";
 import { IndustryPlaybooks } from "../../components/marketing/IndustryPlaybooks";
 import { WhyHotelsParticipate } from "../../components/marketing/WhyHotelsParticipate";
-import { TrustedRelationships } from "../../components/marketing/TrustedRelationships";
 import { DistributionTools } from "../../components/marketing/DistributionTools";
 import { AICampaignTools } from "../../components/marketing/AICampaignTools";
-import { CustomerStories } from "../../components/marketing/CustomerStories";
-import { MobileApp } from "../../components/marketing/MobileApp";
 import { TalkToStrategist } from "../../components/marketing/TalkToStrategist";
 import { PricingPlans } from "../../components/marketing/PricingPlans";
 import { PlanInclusions } from "../../components/marketing/PlanInclusions";
@@ -20,9 +17,11 @@ import { AgencyProgram } from "../../components/marketing/AgencyProgram";
 import { MoneyBackGuarantee } from "../../components/marketing/MoneyBackGuarantee";
 import { HelpOptions } from "../../components/marketing/HelpOptions";
 import { Button } from "../../components/ui/Button";
+import { usePageTitle } from "../../hooks/usePageTitle";
 import heroHomeImage from "../../assets/hero-home.jpg";
 
 export function Home() {
+  usePageTitle();
   return (
     <>
       <ImageHero
@@ -75,15 +74,9 @@ export function Home() {
 
       <WhyHotelsParticipate />
 
-      <TrustedRelationships />
-
       <DistributionTools />
 
       <AICampaignTools />
-
-      <CustomerStories />
-
-      <MobileApp />
 
       <TalkToStrategist />
 

@@ -28,7 +28,7 @@ const OPTIONS: GetStartedOption[] = [
     description:
       "Get personalized answers about incentives, strategy and pricing.",
     actions: [
-      { label: "Call an Incentive Strategist", href: "tel:+15551234567" },
+      { label: "Call an Incentive Strategist", href: "tel:+16198154181" },
       { label: "Book a One-on-One Call", to: "/contact", variant: "secondary" },
     ],
   },

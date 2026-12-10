@@ -163,6 +163,13 @@ export function PriceComparison({ before, after }: { before: ComparisonSide; aft
         <div className="industry-comparison__value">{after.value}</div>
         {after.bonus && <div className="industry-comparison__bonus">+ {after.bonus}</div>}
         {after.description && <p className="industry-comparison__description">{after.description}</p>}
+        {after.points && (
+          <ul className="industry-comparison__list">
+            {after.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        )}
         <p className="industry-comparison__closing industry-comparison__closing--accent">{after.closing}</p>
       </div>
     </div>

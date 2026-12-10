@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../auth/useAuth";
+import { usePageTitle } from "../../hooks/usePageTitle";
 import { ApiError } from "../../api/client";
 import { Button } from "../../components/ui/Button";
 import logo from "../../assets/logo.png";
@@ -8,6 +9,7 @@ import loginBackground from "../../assets/incentives/hotel-ocean.jpg";
 import "./Login.css";
 
 export function Login() {
+  usePageTitle("Log In");
   const { user, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();

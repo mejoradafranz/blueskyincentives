@@ -4,6 +4,7 @@ import { Section } from "../../components/marketing/Section";
 import { CheckIcon } from "../../components/marketing/CheckIcon";
 import { Button } from "../../components/ui/Button";
 import { Modal } from "../../components/ui/Modal";
+import { usePageTitle } from "../../hooks/usePageTitle";
 import travelCert1 from "../../assets/travel-cert-1.jpg";
 import travelCert2 from "../../assets/travel-cert-2.jpg";
 import travelCert3 from "../../assets/travel-cert-3.jpg";
@@ -450,6 +451,7 @@ const CATEGORIES: IncentiveCategory[] = [
 ];
 
 export function Programs() {
+  usePageTitle("The Incentives");
   const [showFees, setShowFees] = useState(false);
 
   return (

@@ -4,6 +4,7 @@ import { Section } from "../../components/marketing/Section";
 import { FeatureCard } from "../../components/marketing/FeatureCard";
 import { PricingPlans } from "../../components/marketing/PricingPlans";
 import { PlanInclusions } from "../../components/marketing/PlanInclusions";
+import { usePageTitle } from "../../hooks/usePageTitle";
 import { MoneyBackGuarantee } from "../../components/marketing/MoneyBackGuarantee";
 import {
   StatsGrid,
@@ -191,6 +192,7 @@ const FAQS: { question: string; answer: string | null }[] = [
 ];
 
 export function Fitness() {
+  usePageTitle("Incentives for Fitness & Gyms");
   return (
     <>
       <ImageHero

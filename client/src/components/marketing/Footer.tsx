@@ -10,7 +10,9 @@ export function Footer() {
           <img src={logoIcon} alt="" className="footer__logo" />
           <div>
             <div className="footer__name">Blue Sky Incentives</div>
-            <div className="footer__tagline">Employee incentive programs, done right.</div>
+            <div className="footer__tagline">
+              Generate more leads, close more sales, and bring customers back.
+            </div>
           </div>
         </div>
 

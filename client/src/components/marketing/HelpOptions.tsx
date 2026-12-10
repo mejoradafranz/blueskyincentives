@@ -6,8 +6,8 @@ import "./HelpOptions.css";
 const STRATEGIST_PHONE = "+16198154181";
 const STRATEGIST_PHONE_DISPLAY = "1-619-815-4181";
 
-const SUPPORT_PHONE = "+15551234567";
-const SUPPORT_PHONE_DISPLAY = "(555) 123-4567";
+const SUPPORT_PHONE = "+16198154181";
+const SUPPORT_PHONE_DISPLAY = "1-619-815-4181";
 const SUPPORT_EMAIL = "support@blueskyincentives.us";
 
 export function HelpOptions() {
