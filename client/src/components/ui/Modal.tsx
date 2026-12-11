@@ -6,16 +6,18 @@ export function Modal({
   onClose,
   children,
   maxWidth,
+  className,
 }: {
   title: string;
   onClose: () => void;
   children: ReactNode;
   maxWidth?: number;
+  className?: string;
 }) {
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div
-        className="modal"
+        className={`modal ${className ?? ""}`}
         style={maxWidth ? { maxWidth } : undefined}
         onClick={(e) => e.stopPropagation()}
       >

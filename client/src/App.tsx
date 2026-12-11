@@ -33,6 +33,9 @@ import { Demo } from "./pages/marketing/Demo";
 import { HowItWorks } from "./pages/marketing/HowItWorks";
 import { Pricing } from "./pages/marketing/Pricing";
 import { Contact } from "./pages/marketing/Contact";
+import { Terms } from "./pages/marketing/Terms";
+import { Privacy } from "./pages/marketing/Privacy";
+import { BookSupportCall } from "./pages/marketing/BookSupportCall";
 import { Login } from "./pages/marketing/Login";
 import { NotFound } from "./pages/marketing/NotFound";
 
@@ -93,6 +96,9 @@ export default function App() {
           <Route path="/how-it-works" element={<HowItWorks />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/book-support-call" element={<BookSupportCall />} />
           <Route path="/login" element={<Login />} />
           <Route path="*" element={<NotFound />} />
         </Route>

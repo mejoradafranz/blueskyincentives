@@ -46,6 +46,18 @@
   padding: 24px;
 }
 
+.modal--compact .modal__header {
+  padding: 14px 20px;
+}
+
+.modal--compact .modal__title {
+  font-size: 1rem;
+}
+
+.modal--compact .modal__body {
+  padding: 16px 20px 20px;
+}
+
 .form-field {
   display: flex;
   flex-direction: column;

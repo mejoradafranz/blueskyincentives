@@ -59,6 +59,9 @@ export function createApp() {
       "/pricing",
       "/contact",
       "/login",
+      "/terms",
+      "/privacy",
+      "/book-support-call",
     ]);
     const KNOWN_PREFIXES = ["/industries/", "/admin", "/portal", "/dashboard"];
 

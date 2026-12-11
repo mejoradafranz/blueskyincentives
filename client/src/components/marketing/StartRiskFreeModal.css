@@ -1,0 +1,86 @@
+.start-risk-free-modal__subtitle {
+  margin: -4px 0 12px;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.start-risk-free-modal .form-field {
+  margin-bottom: 8px;
+}
+
+.start-risk-free-modal .form-field label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.start-risk-free-modal .form-field input,
+.start-risk-free-modal .form-field select {
+  padding: 7px 10px;
+  font-size: 0.88rem;
+  background: var(--color-bg-subtle);
+}
+
+.start-risk-free-modal .form-field input:focus,
+.start-risk-free-modal .form-field select:focus {
+  background: var(--color-bg);
+}
+
+.start-risk-free-modal__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.start-risk-free-modal__checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-subtle);
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.start-risk-free-modal__checkbox input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.start-risk-free-modal__guarantee {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.start-risk-free-modal__legal {
+  margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.7rem;
+  line-height: 1.35;
+  color: var(--color-text-faint);
+  text-align: center;
+}
+
+.start-risk-free-modal__legal a {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .start-risk-free-modal__row {
+    grid-template-columns: 1fr;
+  }
+}

@@ -43,103 +43,109 @@ export function WatchDemoModal({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <Modal title="Enter Your Details to Watch the Instant Replay" onClose={onClose}>
-      <p className="watch-demo-modal__subtitle">Get instant access to the replay.</p>
+    <Modal title="Enter Your Details to Watch the Instant Replay" onClose={onClose} maxWidth={560}>
+      <div className="watch-demo-modal">
+        <p className="watch-demo-modal__subtitle">Get instant access to the replay.</p>
 
-      <form onSubmit={handleSubmit}>
-        <div className="watch-demo-modal__row">
+        <form onSubmit={handleSubmit}>
+          <div className="watch-demo-modal__row">
+            <div className="form-field">
+              <label htmlFor="watch-demo-first-name">First Name</label>
+              <input
+                id="watch-demo-first-name"
+                required
+                value={firstName}
+                onChange={(e) => setFirstName(e.target.value)}
+              />
+            </div>
+            <div className="form-field">
+              <label htmlFor="watch-demo-last-name">Last Name</label>
+              <input
+                id="watch-demo-last-name"
+                required
+                value={lastName}
+                onChange={(e) => setLastName(e.target.value)}
+              />
+            </div>
+          </div>
+
+          <div className="watch-demo-modal__row">
+            <div className="form-field">
+              <label htmlFor="watch-demo-email">Email</label>
+              <input
+                id="watch-demo-email"
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </div>
+            <div className="form-field">
+              <label htmlFor="watch-demo-phone">Phone</label>
+              <input
+                id="watch-demo-phone"
+                type="tel"
+                required
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+              />
+            </div>
+          </div>
+
+          <div className="watch-demo-modal__row">
+            <div className="form-field">
+              <label htmlFor="watch-demo-business">Business</label>
+              <input
+                id="watch-demo-business"
+                required
+                value={business}
+                onChange={(e) => setBusiness(e.target.value)}
+              />
+            </div>
+            <div className="form-field">
+              <label htmlFor="watch-demo-industry">Industry</label>
+              <select
+                id="watch-demo-industry"
+                required
+                value={industry}
+                onChange={(e) => setIndustry(e.target.value)}
+              >
+                <option value="" disabled>
+                  Select your industry
+                </option>
+                {INDUSTRIES.map((i) => (
+                  <option key={i.slug} value={i.navLabel}>
+                    {i.navLabel}
+                  </option>
+                ))}
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
           <div className="form-field">
-            <label htmlFor="watch-demo-first-name">First Name</label>
-            <input
-              id="watch-demo-first-name"
-              required
-              value={firstName}
-              onChange={(e) => setFirstName(e.target.value)}
-            />
+            <label htmlFor="watch-demo-security-input">Security Code</label>
+            <div className="watch-demo-modal__security">
+              <div className="watch-demo-modal__code" aria-hidden="true">
+                {securityCode}
+              </div>
+              <input
+                id="watch-demo-security-input"
+                required
+                placeholder="Enter the code"
+                value={securityInput}
+                onChange={(e) => setSecurityInput(e.target.value)}
+              />
+            </div>
           </div>
-          <div className="form-field">
-            <label htmlFor="watch-demo-last-name">Last Name</label>
-            <input
-              id="watch-demo-last-name"
-              required
-              value={lastName}
-              onChange={(e) => setLastName(e.target.value)}
-            />
-          </div>
-        </div>
 
-        <div className="form-field">
-          <label htmlFor="watch-demo-email">Email</label>
-          <input
-            id="watch-demo-email"
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-        </div>
+          {error && <div className="form-error">{error}</div>}
 
-        <div className="form-field">
-          <label htmlFor="watch-demo-phone">Phone</label>
-          <input
-            id="watch-demo-phone"
-            type="tel"
-            required
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-          />
-        </div>
-
-        <div className="form-field">
-          <label htmlFor="watch-demo-business">Business</label>
-          <input
-            id="watch-demo-business"
-            required
-            value={business}
-            onChange={(e) => setBusiness(e.target.value)}
-          />
-        </div>
-
-        <div className="form-field">
-          <label htmlFor="watch-demo-industry">Industry</label>
-          <select
-            id="watch-demo-industry"
-            required
-            value={industry}
-            onChange={(e) => setIndustry(e.target.value)}
-          >
-            <option value="" disabled>
-              Select your industry
-            </option>
-            {INDUSTRIES.map((i) => (
-              <option key={i.slug} value={i.navLabel}>
-                {i.navLabel}
-              </option>
-            ))}
-            <option value="Other">Other</option>
-          </select>
-        </div>
-
-        <div className="form-field">
-          <label htmlFor="watch-demo-security-input">Security Code</label>
-          <div className="watch-demo-modal__code" aria-hidden="true">
-            {securityCode}
-          </div>
-          <input
-            id="watch-demo-security-input"
-            required
-            placeholder="Enter the code above"
-            value={securityInput}
-            onChange={(e) => setSecurityInput(e.target.value)}
-          />
-        </div>
-
-        {error && <div className="form-error">{error}</div>}
-
-        <Button type="submit" style={{ width: "100%" }}>
-          Watch the Instant Replay
-        </Button>
-      </form>
+          <Button type="submit" style={{ width: "100%" }}>
+            Watch the Instant Replay
+          </Button>
+        </form>
+      </div>
     </Modal>
   );
 }

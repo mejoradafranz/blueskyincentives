@@ -1,0 +1,58 @@
+.help-options-modal__subtitle {
+  margin: -4px 0 20px;
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+}
+
+.help-options-modal__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.help-options-modal__card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.help-options-modal__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+}
+
+.help-options-modal__title {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.help-options-modal__text {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.help-options-modal__phone {
+  margin: 2px 0 6px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .help-options-modal__grid {
+    grid-template-columns: 1fr;
+  }
+}

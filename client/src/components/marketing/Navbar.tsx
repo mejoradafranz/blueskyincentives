@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { FEATURED_INDUSTRIES } from "../../data/industries";
 import { WatchDemoModal } from "./WatchDemoModal";
+import { PhoneIcon } from "./PhoneIcon";
+import { StartRiskFreeModal } from "./StartRiskFreeModal";
+import { HelpOptionsModal } from "./HelpOptionsModal";
 import logoIcon from "../../assets/logo-icon.png";
 import "./Navbar.css";
 
@@ -12,13 +15,12 @@ const LINKS_BEFORE = [
 
 const LINKS_AFTER = [{ to: "/integrations", label: "Integrations" }];
 
-const CALL_NUMBER = "+16198154181";
-const CALL_NUMBER_DISPLAY = "1-619-815-4181";
-
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [industriesOpen, setIndustriesOpen] = useState(false);
   const [watchDemoOpen, setWatchDemoOpen] = useState(false);
+  const [startRiskFreeOpen, setStartRiskFreeOpen] = useState(false);
+  const [helpOptionsOpen, setHelpOptionsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
 
@@ -134,30 +136,39 @@ export function Navbar() {
               </NavLink>
             ))}
 
-            <button
-              type="button"
-              className="navbar__link navbar__watch-demo"
-              onClick={() => {
-                closeAll();
-                setWatchDemoOpen(true);
-              }}
-            >
-              <span className="navbar__watch-demo-dot" aria-hidden="true" />
-              Watch Demo
-            </button>
-
             <div className="navbar__actions">
-              <a
-                href={`tel:${CALL_NUMBER}`}
-                className="navbar__call"
-                onClick={closeAll}
+              <button
+                type="button"
+                className="navbar__watch-demo"
+                onClick={() => {
+                  closeAll();
+                  setWatchDemoOpen(true);
+                }}
               >
-                <span className="navbar__call-icon" aria-hidden="true" />
-                {CALL_NUMBER_DISPLAY}
-              </a>
-              <NavLink to="/contact" className="navbar__cta" onClick={closeAll}>
+                <span className="navbar__watch-demo-dot" aria-hidden="true" />
+                <span className="navbar__watch-demo-label">Watch Demo</span>
+              </button>
+              <button
+                type="button"
+                className="navbar__cta"
+                onClick={() => {
+                  closeAll();
+                  setStartRiskFreeOpen(true);
+                }}
+              >
                 Start Risk-Free
-              </NavLink>
+              </button>
+              <button
+                type="button"
+                className="navbar__call"
+                aria-label="Call or get help"
+                onClick={() => {
+                  closeAll();
+                  setHelpOptionsOpen(true);
+                }}
+              >
+                <PhoneIcon />
+              </button>
               <NavLink to="/login" className="navbar__login" onClick={closeAll}>
                 Log in
               </NavLink>
@@ -167,6 +178,8 @@ export function Navbar() {
       </header>
 
       {watchDemoOpen && <WatchDemoModal onClose={() => setWatchDemoOpen(false)} />}
+      {startRiskFreeOpen && <StartRiskFreeModal onClose={() => setStartRiskFreeOpen(false)} />}
+      {helpOptionsOpen && <HelpOptionsModal onClose={() => setHelpOptionsOpen(false)} />}
     </>
   );
 }

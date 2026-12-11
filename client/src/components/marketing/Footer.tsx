@@ -23,6 +23,8 @@ export function Footer() {
           <Link to="/pricing">Pricing</Link>
           <Link to="/contact">Contact</Link>
           <Link to="/login">Login</Link>
+          <Link to="/privacy">Privacy Policy</Link>
+          <Link to="/terms">Terms &amp; Conditions</Link>
         </nav>
 
         <div className="footer__copy">
