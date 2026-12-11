@@ -3,12 +3,12 @@ import { Link } from "react-router-dom";
 import { Section } from "./Section";
 import { FeatureCard } from "./FeatureCard";
 import { Button } from "../ui/Button";
-import { INDUSTRIES } from "../../data/industries";
+import { FEATURED_INDUSTRIES } from "../../data/industries";
 import "./IndustryPlaybooks.css";
 
 export function IndustryPlaybooks() {
-  const [activeSlug, setActiveSlug] = useState(INDUSTRIES[0].slug);
-  const active = INDUSTRIES.find((i) => i.slug === activeSlug) ?? INDUSTRIES[0];
+  const [activeSlug, setActiveSlug] = useState(FEATURED_INDUSTRIES[0].slug);
+  const active = FEATURED_INDUSTRIES.find((i) => i.slug === activeSlug) ?? FEATURED_INDUSTRIES[0];
 
   return (
     <Section
@@ -18,7 +18,7 @@ export function IndustryPlaybooks() {
       subtitle="Short, industry-specific examples of high-value incentives in action."
     >
       <div className="industry-playbooks__tabs">
-        {INDUSTRIES.map((industry) => (
+        {FEATURED_INDUSTRIES.map((industry) => (
           <button
             key={industry.slug}
             className={`industry-playbooks__tab ${

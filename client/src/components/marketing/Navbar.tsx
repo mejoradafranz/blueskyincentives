@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { INDUSTRIES } from "../../data/industries";
+import { FEATURED_INDUSTRIES } from "../../data/industries";
 import { WatchDemoModal } from "./WatchDemoModal";
 import logoIcon from "../../assets/logo-icon.png";
 import "./Navbar.css";
@@ -97,7 +97,7 @@ export function Navbar() {
               </button>
 
               <div className={`navbar__dropdown-panel ${industriesOpen ? "navbar__dropdown-panel--open" : ""}`}>
-                {INDUSTRIES.map((industry) => (
+                {FEATURED_INDUSTRIES.map((industry) => (
                   <NavLink
                     key={industry.slug}
                     to={`/industries/${industry.slug}`}
@@ -110,8 +110,7 @@ export function Navbar() {
                   </NavLink>
                 ))}
                 <NavLink
-                  to="/industries"
-                  end
+                  to="/industries/all"
                   className={({ isActive }) =>
                     `navbar__dropdown-link navbar__dropdown-link--all ${isActive ? "navbar__dropdown-link--active" : ""}`
                   }

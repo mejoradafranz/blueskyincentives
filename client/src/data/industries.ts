@@ -11,8 +11,24 @@ export interface Industry {
   eyebrow: string;
   title: string;
   subtitle: string;
+  category: string;
   useCases: IndustryUseCase[];
 }
+
+export const CATEGORY_ORDER = [
+  "Travel, Hospitality & Events",
+  "Marketing, Advertising & Sales",
+  "Financial & Professional Services",
+  "Real Estate & Property",
+  "Automotive",
+  "Home Services & Contractors",
+  "Healthcare, Wellness & Beauty",
+  "Retail, Ecommerce & Products",
+  "Media, Publishing & Audience",
+  "Education & Membership",
+  "Network & Direct Selling",
+  "Nonprofit & Fundraising",
+];
 
 export const INDUSTRIES: Industry[] = [
   {
@@ -22,6 +38,7 @@ export const INDUSTRIES: Industry[] = [
     eyebrow: "For Insurance Agents",
     title: "Keep agents motivated between renewals.",
     subtitle: "Reward new policy sales, retention wins, and referrals with a points program agents actually redeem.",
+    category: "Financial & Professional Services",
     useCases: [
       { mark: "I", title: "New policy bonuses", description: "Award points automatically tied to new policy sales and cross-sell goals." },
       { mark: "R", title: "Retention & renewals", description: "Recognize agents who keep renewal rates high, not just new business." },
@@ -35,6 +52,7 @@ export const INDUSTRIES: Industry[] = [
     eyebrow: "For Real Estate Teams",
     title: "Recognition that keeps agents closing.",
     subtitle: "Reward listings, closings, and client satisfaction across your brokerage.",
+    category: "Real Estate & Property",
     useCases: [
       { mark: "C", title: "Closing bonuses", description: "Award points the moment a deal closes, tied directly to commission tiers." },
       { mark: "L", title: "Listing milestones", description: "Recognize agents for new listings and time-on-market performance." },
@@ -48,6 +66,7 @@ export const INDUSTRIES: Industry[] = [
     eyebrow: "For Travel Agencies",
     title: "Reward the agents booking your best trips.",
     subtitle: "Recognize top bookers, package upsells, and repeat client rebookings.",
+    category: "Travel, Hospitality & Events",
     useCases: [
       { mark: "B", title: "Booking targets", description: "Set monthly or seasonal booking goals tied directly to points." },
       { mark: "U", title: "Package upsells", description: "Reward agents for upgrading clients into premium packages and add-ons." },
@@ -61,6 +80,7 @@ export const INDUSTRIES: Industry[] = [
     eyebrow: "For Automotive Teams",
     title: "Motivate sales and service teams alike.",
     subtitle: "Run one program across sales, finance, and service departments.",
+    category: "Automotive",
     useCases: [
       { mark: "S", title: "Sales targets", description: "Award points for unit sales, financing attach rates, and monthly goals." },
       { mark: "U", title: "Service upsells", description: "Recognize service advisors for maintenance plan and add-on sales." },
@@ -74,6 +94,7 @@ export const INDUSTRIES: Industry[] = [
     eyebrow: "For Marketing Agencies",
     title: "Recognize the work that keeps clients happy.",
     subtitle: "Reward new business wins, campaign performance, and client retention.",
+    category: "Marketing, Advertising & Sales",
     useCases: [
       { mark: "N", title: "New client wins", description: "Award points when a pitch lands or a proposal closes." },
       { mark: "P", title: "Campaign performance", description: "Recognize teams that hit or beat client campaign targets." },
@@ -87,6 +108,7 @@ export const INDUSTRIES: Industry[] = [
     eyebrow: "For Tax & Accounting Firms",
     title: "Recognition that survives busy season.",
     subtitle: "Reward accuracy, client retention, and the extra hours busy season demands.",
+    category: "Financial & Professional Services",
     useCases: [
       { mark: "B", title: "Busy season recognition", description: "Award points for returns completed and deadlines hit during peak season." },
       { mark: "R", title: "Client retention", description: "Recognize staff who keep clients coming back year after year." },
@@ -100,6 +122,7 @@ export const INDUSTRIES: Industry[] = [
     eyebrow: "For Dental Practices",
     title: "Recognize the team behind every patient visit.",
     subtitle: "Reward front-desk, hygiene, and clinical staff for patient satisfaction and practice growth.",
+    category: "Healthcare, Wellness & Beauty",
     useCases: [
       { mark: "P", title: "Patient satisfaction", description: "Tie points to patient review scores and satisfaction surveys." },
       { mark: "T", title: "Treatment plan acceptance", description: "Recognize staff who help patients say yes to recommended care." },
@@ -113,6 +136,7 @@ export const INDUSTRIES: Industry[] = [
     eyebrow: "For Fitness Studios & Gyms",
     title: "Keep your trainers and staff motivated.",
     subtitle: "Reward member retention, class attendance, and referrals.",
+    category: "Healthcare, Wellness & Beauty",
     useCases: [
       { mark: "R", title: "Member retention", description: "Award points to trainers and staff for keeping members engaged and renewing." },
       { mark: "C", title: "Class attendance goals", description: "Recognize instructors for hitting class fill-rate and attendance targets." },
@@ -126,6 +150,7 @@ export const INDUSTRIES: Industry[] = [
     eyebrow: "For Timeshare Teams",
     title: "Keep your sales floor motivated tour after tour.",
     subtitle: "Reward tour conversions, upgrades, and owner referrals with a points program built for timeshare sales teams.",
+    category: "Travel, Hospitality & Events",
     useCases: [
       { mark: "T", title: "Tour conversions", description: "Award points for tours that convert into closed sales." },
       { mark: "U", title: "Upgrade sales", description: "Recognize reps who move owners into higher-tier packages." },
@@ -139,6 +164,7 @@ export const INDUSTRIES: Industry[] = [
     eyebrow: "For Travel & Vacation Clubs",
     title: "Recognition that keeps membership sales strong.",
     subtitle: "Reward membership sales, renewals, and upsells across your vacation club team.",
+    category: "Travel, Hospitality & Events",
     useCases: [
       { mark: "M", title: "Membership sales", description: "Award points for new memberships closed." },
       { mark: "R", title: "Renewals", description: "Recognize reps who keep member renewal rates high." },
@@ -152,6 +178,7 @@ export const INDUSTRIES: Industry[] = [
     eyebrow: "For Call Centers",
     title: "Motivate agents on every shift, every call.",
     subtitle: "Reward call quality, sales conversions, and attendance across your call center floor.",
+    category: "Marketing, Advertising & Sales",
     useCases: [
       { mark: "Q", title: "Call quality scores", description: "Tie points to QA scores and customer satisfaction ratings." },
       { mark: "S", title: "Sales conversions", description: "Reward agents for hitting conversion and upsell targets." },
@@ -165,10 +192,707 @@ export const INDUSTRIES: Industry[] = [
     eyebrow: "For Network Marketing & MLM Teams",
     title: "Reward the activity that grows your downline.",
     subtitle: "Recognize recruiting, sales volume, and team-building milestones across your distributor network.",
+    category: "Network & Direct Selling",
     useCases: [
       { mark: "R", title: "Recruiting milestones", description: "Award points for new distributor sign-ups and onboarding." },
       { mark: "S", title: "Sales volume", description: "Recognize distributors who hit personal and team sales targets." },
       { mark: "T", title: "Team-building rewards", description: "Reward the leaders growing and mentoring their downline." },
+    ],
+  },
+
+  // --- Travel, Hospitality & Events ---
+  {
+    slug: "hotels-resorts",
+    mark: "HR",
+    navLabel: "Hotels & Resorts",
+    eyebrow: "For Hotels & Resorts",
+    title: "Drive direct bookings without cutting your rate.",
+    subtitle: "Add a high-value incentive to direct bookings, reviews, and repeat stays — without discounting the room.",
+    category: "Travel, Hospitality & Events",
+    useCases: [
+      { mark: "R", title: "Direct booking incentive", description: "Reward guests for booking direct instead of through an OTA." },
+      { mark: "V", title: "Review & referral rewards", description: "Turn great stays into reviews and referred guests." },
+      { mark: "L", title: "Loyalty reactivation", description: "Bring past guests back with a relevant incentive." },
+    ],
+  },
+  {
+    slug: "wedding-event-services",
+    mark: "WE",
+    navLabel: "Wedding & Event Services",
+    eyebrow: "For Wedding & Event Service Providers",
+    title: "Stand out in a crowded vendor list.",
+    subtitle: "Give couples and planners another reason to book you — and refer you to the next one.",
+    category: "Travel, Hospitality & Events",
+    useCases: [
+      { mark: "B", title: "Booking incentive", description: "Give inquiries a reason to book now instead of comparing quotes." },
+      { mark: "R", title: "Referral rewards", description: "Turn happy couples and planners into your best referral source." },
+      { mark: "V", title: "Review incentive", description: "Reward completed events with a certificate tied to leaving a review." },
+    ],
+  },
+
+  // --- Marketing, Advertising & Sales ---
+  {
+    slug: "independent-salespeople",
+    mark: "IS",
+    navLabel: "Independent Salespeople",
+    eyebrow: "For Independent Salespeople",
+    title: "Earn the call back.",
+    subtitle: "Give prospects a reason to take your call, keep the appointment, and buy today.",
+    category: "Marketing, Advertising & Sales",
+    useCases: [
+      { mark: "C", title: "Cold outreach incentive", description: "Make your opening offer stand out from a generic ask." },
+      { mark: "A", title: "Appointment-kept reward", description: "Protect the meetings you worked hard to book." },
+      { mark: "C", title: "Closing incentive", description: "Add value to the close without discounting your price." },
+    ],
+  },
+  {
+    slug: "appointment-based-sales",
+    mark: "AS",
+    navLabel: "Appointment-Based Sales",
+    eyebrow: "For Appointment-Based Sales Teams",
+    title: "Strengthen the offer at the decision point.",
+    subtitle: "Add a high-value incentive right where the sale is won or lost — the appointment itself.",
+    category: "Marketing, Advertising & Sales",
+    useCases: [
+      { mark: "S", title: "Show-rate protection", description: "Give a scheduled appointment a reason to actually happen." },
+      { mark: "D", title: "Decision-moment value", description: "Add perceived value to the close without cutting price." },
+      { mark: "F", title: "Follow-up reactivation", description: "Re-engage prospects who didn't close the first time." },
+    ],
+  },
+  {
+    slug: "direct-mail-marketers",
+    mark: "DM",
+    navLabel: "Direct Mail & Direct Response",
+    eyebrow: "For Direct Mail & Direct Response Marketers",
+    title: "Lift response rates without a bigger discount.",
+    subtitle: "Add a high-value incentive to your next mail or response campaign to earn more replies.",
+    category: "Marketing, Advertising & Sales",
+    useCases: [
+      { mark: "R", title: "Response-rate lift", description: "Give recipients a concrete reason to respond to this piece, not the next one." },
+      { mark: "C", title: "Call-to-action boost", description: "Pair your offer with an incentive tied to the specific action you want." },
+      { mark: "R", title: "Repeat-campaign value", description: "Keep response rates up across repeat mailings with fresh incentive options." },
+    ],
+  },
+  {
+    slug: "door-to-door-sales",
+    mark: "DD",
+    navLabel: "Door-to-Door Sales",
+    eyebrow: "For Door-to-Door Sales Companies",
+    title: "Turn more door contacts into sales.",
+    subtitle: "Give homeowners a reason to listen, schedule, and buy on the doorstep.",
+    category: "Marketing, Advertising & Sales",
+    useCases: [
+      { mark: "D", title: "Doorstep conversation starter", description: "Make the first thirty seconds worth a homeowner's time." },
+      { mark: "S", title: "Scheduled-appointment incentive", description: "Protect booked estimates and demos from no-shows." },
+      { mark: "C", title: "Closing-day value", description: "Add value at the signature instead of lowering your price." },
+    ],
+  },
+  {
+    slug: "trade-show-exhibitors",
+    mark: "TE",
+    navLabel: "Trade Show Exhibitors",
+    eyebrow: "For Trade Show Companies & Exhibitors",
+    title: "Draw more booth traffic. Convert more leads after the show.",
+    subtitle: "Give attendees a reason to stop at your booth — and a reason to respond after the show ends.",
+    category: "Marketing, Advertising & Sales",
+    useCases: [
+      { mark: "B", title: "Booth traffic driver", description: "Give passing attendees a reason to stop and talk to your team." },
+      { mark: "L", title: "Lead-capture incentive", description: "Make scanning a badge or leaving contact info worth it." },
+      { mark: "P", title: "Post-show follow-up", description: "Re-engage leads after the show while the conversation is still fresh." },
+    ],
+  },
+  {
+    slug: "web-design-digital-agencies",
+    mark: "WD",
+    navLabel: "Web Design & Digital Agencies",
+    eyebrow: "For Web Design & Digital Service Agencies",
+    title: "Turn one-off projects into ongoing clients.",
+    subtitle: "Add an incentive to proposals, project completions, and referrals to grow recurring revenue.",
+    category: "Marketing, Advertising & Sales",
+    useCases: [
+      { mark: "P", title: "Proposal incentive", description: "Give a prospective client a reason to sign this week." },
+      { mark: "P", title: "Project-completion reward", description: "Turn a finished project into a review or case study." },
+      { mark: "R", title: "Referral program", description: "Reward clients who refer their next project to you." },
+    ],
+  },
+  {
+    slug: "coaches-consultants",
+    mark: "CO",
+    navLabel: "Coaches & Consultants",
+    eyebrow: "For Coaches & Consultants",
+    title: "Fill more discovery calls. Close more enrollments.",
+    subtitle: "Give prospects a reason to book the call, show up, and enroll.",
+    category: "Marketing, Advertising & Sales",
+    useCases: [
+      { mark: "D", title: "Discovery-call booking", description: "Make scheduling the call worth acting on today." },
+      { mark: "S", title: "Show-up incentive", description: "Protect the calls you worked to book." },
+      { mark: "E", title: "Enrollment incentive", description: "Add value to the enrollment decision without discounting your program." },
+    ],
+  },
+  {
+    slug: "franchise-operators",
+    mark: "FO",
+    navLabel: "Franchise Operators",
+    eyebrow: "For Franchise Operators & Multi-Location Businesses",
+    title: "Run one incentive program across every location.",
+    subtitle: "Give every location the same high-value incentive system for leads, sales, and repeat business.",
+    category: "Marketing, Advertising & Sales",
+    useCases: [
+      { mark: "B", title: "Brand-wide consistency", description: "Run the same approved incentive program at every location." },
+      { mark: "L", title: "Local lead generation", description: "Give each location's marketing an incentive-driven boost." },
+      { mark: "C", title: "Cross-location retention", description: "Keep customers coming back no matter which location they visit." },
+    ],
+  },
+  {
+    slug: "entrepreneurs-general-business",
+    mark: "EB",
+    navLabel: "Entrepreneurs & General Business",
+    eyebrow: "For Entrepreneurs & General Business Owners",
+    title: "Add a high-value incentive to any business.",
+    subtitle: "Whatever you sell, add an incentive to generate leads, close more sales, and bring customers back.",
+    category: "Marketing, Advertising & Sales",
+    useCases: [
+      { mark: "L", title: "Lead generation", description: "Give your marketing another reason for people to respond." },
+      { mark: "S", title: "Sales conversion", description: "Add value to the close without cutting your price." },
+      { mark: "C", title: "Customer retention", description: "Give customers a reason to come back and refer others." },
+    ],
+  },
+
+  // --- Financial & Professional Services ---
+  {
+    slug: "banks-financial-institutions",
+    mark: "BF",
+    navLabel: "Banks & Financial Institutions",
+    eyebrow: "For Banks & Financial Institutions",
+    title: "Win new accounts. Deepen existing relationships.",
+    subtitle: "Add a high-value incentive to new account openings and relationship deepening, within your compliance requirements.",
+    category: "Financial & Professional Services",
+    useCases: [
+      { mark: "N", title: "New account incentive", description: "Give prospective customers a reason to open an account with you." },
+      { mark: "R", title: "Relationship deepening", description: "Reward customers who add a second product or service." },
+      { mark: "R", title: "Retention & reactivation", description: "Reconnect with dormant accounts and at-risk relationships." },
+    ],
+  },
+  {
+    slug: "credit-repair",
+    mark: "CR",
+    navLabel: "Credit Repair",
+    eyebrow: "For Credit Repair Companies",
+    title: "Protect the consultation. Keep clients engaged.",
+    subtitle: "Give prospects a reason to complete a consultation and stay engaged through the program.",
+    category: "Financial & Professional Services",
+    useCases: [
+      { mark: "C", title: "Consultation completion", description: "Give scheduled consultations a reason to actually happen." },
+      { mark: "P", title: "Program engagement", description: "Keep clients engaged through a multi-month program." },
+      { mark: "R", title: "Referral rewards", description: "Turn satisfied clients into new referrals." },
+    ],
+  },
+  {
+    slug: "professional-service-providers",
+    mark: "PS",
+    navLabel: "Professional Service Providers",
+    eyebrow: "For Professional Service Providers",
+    title: "Add value to expertise-based services.",
+    subtitle: "Give prospective and existing clients a reason to engage, stay, and refer.",
+    category: "Financial & Professional Services",
+    useCases: [
+      { mark: "N", title: "New-client incentive", description: "Give a prospective client a reason to choose you." },
+      { mark: "R", title: "Retention reward", description: "Keep clients engaged between major service moments." },
+      { mark: "R", title: "Referral program", description: "Reward the referrals that bring in your next client." },
+    ],
+  },
+
+  // --- Real Estate & Property ---
+  {
+    slug: "home-builders-construction",
+    mark: "HB",
+    navLabel: "Home Builders & Construction",
+    eyebrow: "For Home Builders & Construction Companies",
+    title: "Differentiate your bid on every large project.",
+    subtitle: "Add a high-value incentive to proposals, signed contracts, and referrals.",
+    category: "Real Estate & Property",
+    useCases: [
+      { mark: "B", title: "Bid differentiation", description: "Stand out from competing bids with more than just price." },
+      { mark: "C", title: "Contract-signing incentive", description: "Add value at the signature instead of discounting the build." },
+      { mark: "R", title: "Referral rewards", description: "Turn happy homeowners into your next referral." },
+    ],
+  },
+  {
+    slug: "home-inspection",
+    mark: "HI",
+    navLabel: "Home Inspection Companies",
+    eyebrow: "For Home Inspection Companies",
+    title: "Build agent relationships. Fill the schedule.",
+    subtitle: "Give referring agents and homebuyers a reason to book and keep coming back.",
+    category: "Real Estate & Property",
+    useCases: [
+      { mark: "A", title: "Agent relationship building", description: "Give referring agents a reason to keep sending business your way." },
+      { mark: "B", title: "Booking incentive", description: "Fill your inspection schedule with a reason to book now." },
+      { mark: "R", title: "Referral rewards", description: "Reward the agents and clients who refer your next inspection." },
+    ],
+  },
+
+  // --- Home Services & Contractors ---
+  {
+    slug: "hvac-companies",
+    mark: "HV",
+    navLabel: "HVAC Companies",
+    eyebrow: "For HVAC Companies",
+    title: "Fill the off-season schedule.",
+    subtitle: "Add a high-value incentive to estimates, maintenance plans, and off-season bookings.",
+    category: "Home Services & Contractors",
+    useCases: [
+      { mark: "E", title: "Estimate booking incentive", description: "Give homeowners a reason to book the estimate now." },
+      { mark: "M", title: "Maintenance plan enrollment", description: "Turn a service call into a recurring maintenance plan." },
+      { mark: "O", title: "Off-season promotion", description: "Keep the schedule full during slower months." },
+    ],
+  },
+  {
+    slug: "roofing-contractors",
+    mark: "RC",
+    navLabel: "Roofing Contractors",
+    eyebrow: "For Roofing Contractors",
+    title: "Book more inspections. Close more bids.",
+    subtitle: "Add a high-value incentive to inspections, bids, and completed jobs.",
+    category: "Home Services & Contractors",
+    useCases: [
+      { mark: "I", title: "Inspection booking", description: "Give homeowners a reason to book the roof inspection." },
+      { mark: "B", title: "Bid-closing incentive", description: "Add value to your bid without cutting your price." },
+      { mark: "R", title: "Referral rewards", description: "Turn a finished roof into your next referral." },
+    ],
+  },
+  {
+    slug: "plumbing-companies",
+    mark: "PL",
+    navLabel: "Plumbing Companies",
+    eyebrow: "For Plumbing Companies",
+    title: "Turn service calls into ongoing customers.",
+    subtitle: "Add a high-value incentive to service calls, maintenance plans, and repeat business.",
+    category: "Home Services & Contractors",
+    useCases: [
+      { mark: "S", title: "Service-call conversion", description: "Turn a one-time service call into a maintenance plan customer." },
+      { mark: "M", title: "Maintenance plan incentive", description: "Give customers a reason to enroll in a recurring plan." },
+      { mark: "R", title: "Repeat-business rewards", description: "Keep customers calling you instead of a competitor." },
+    ],
+  },
+  {
+    slug: "electrical-contractors",
+    mark: "EC",
+    navLabel: "Electrical Contractors",
+    eyebrow: "For Electrical Contractors",
+    title: "Improve estimate attendance and close more bids.",
+    subtitle: "Add a high-value incentive to scheduled estimates and completed projects.",
+    category: "Home Services & Contractors",
+    useCases: [
+      { mark: "E", title: "Estimate attendance", description: "Protect the estimate appointments you worked to book." },
+      { mark: "B", title: "Bid-closing value", description: "Add value to the bid instead of lowering your price." },
+      { mark: "R", title: "Referral rewards", description: "Turn a finished job into your next referral." },
+    ],
+  },
+  {
+    slug: "remodeling-companies",
+    mark: "RM",
+    navLabel: "Remodeling Companies",
+    eyebrow: "For Remodeling Companies",
+    title: "Support the long, large-ticket decision.",
+    subtitle: "Add a high-value incentive across consultations, proposals, and completed projects.",
+    category: "Home Services & Contractors",
+    useCases: [
+      { mark: "C", title: "Consultation booking", description: "Give homeowners a reason to book the consultation now." },
+      { mark: "P", title: "Proposal-closing incentive", description: "Add value to the proposal without discounting the project." },
+      { mark: "R", title: "Referral rewards", description: "Turn a finished remodel into your next referral." },
+    ],
+  },
+  {
+    slug: "solar-contractors",
+    mark: "SO",
+    navLabel: "Solar Contractors",
+    eyebrow: "For Solar Contractors & Residential Solar Sales",
+    title: "Protect the in-home presentation.",
+    subtitle: "Add a high-value incentive to scheduled presentations and signed contracts.",
+    category: "Home Services & Contractors",
+    useCases: [
+      { mark: "P", title: "Presentation show-rate", description: "Give a scheduled in-home presentation a reason to actually happen." },
+      { mark: "C", title: "Closing-day incentive", description: "Add value to the signature instead of cutting your price." },
+      { mark: "R", title: "Referral rewards", description: "Turn a signed homeowner into your next referral." },
+    ],
+  },
+  {
+    slug: "pest-control",
+    mark: "PC",
+    navLabel: "Pest Control Companies",
+    eyebrow: "For Pest Control Companies",
+    title: "Build and renew recurring plans.",
+    subtitle: "Add a high-value incentive to new sign-ups, plan renewals, and referrals.",
+    category: "Home Services & Contractors",
+    useCases: [
+      { mark: "N", title: "New-plan sign-up", description: "Give prospects a reason to enroll in a recurring plan." },
+      { mark: "R", title: "Renewal incentive", description: "Keep renewal rates high with a relevant reward." },
+      { mark: "R", title: "Referral rewards", description: "Turn satisfied customers into new sign-ups." },
+    ],
+  },
+  {
+    slug: "local-service-businesses",
+    mark: "LS",
+    navLabel: "Local Service Businesses",
+    eyebrow: "For Local Service Businesses",
+    title: "Add a high-value incentive to any local trade.",
+    subtitle: "Whatever local service you provide, add an incentive to generate leads, close more jobs, and build repeat business.",
+    category: "Home Services & Contractors",
+    useCases: [
+      { mark: "L", title: "Lead generation", description: "Give your marketing another reason for people to respond." },
+      { mark: "J", title: "Job-closing incentive", description: "Add value to the close without cutting your price." },
+      { mark: "R", title: "Repeat-business rewards", description: "Give customers a reason to call you again." },
+    ],
+  },
+
+  // --- Healthcare, Wellness & Beauty ---
+  {
+    slug: "medical-practices",
+    mark: "MP",
+    navLabel: "Medical Practices",
+    eyebrow: "For Medical Practices & Healthcare Providers",
+    title: "Reduce no-shows within your compliance limits.",
+    subtitle: "Add a high-value incentive to appointment attendance and patient re-engagement, reviewed against your compliance requirements.",
+    category: "Healthcare, Wellness & Beauty",
+    useCases: [
+      { mark: "A", title: "Appointment attendance", description: "Give scheduled patients a reason to keep the appointment." },
+      { mark: "P", title: "Patient re-engagement", description: "Reconnect with patients who are due for a visit." },
+      { mark: "R", title: "Review & referral rewards", description: "Turn satisfied patients into reviews and referrals." },
+    ],
+  },
+  {
+    slug: "med-spas-aesthetic-clinics",
+    mark: "MS",
+    navLabel: "Med Spas & Aesthetic Clinics",
+    eyebrow: "For Med Spas & Aesthetic Clinics",
+    title: "Convert more consultations into treatment plans.",
+    subtitle: "Add a high-value incentive to consultations, treatment plans, and repeat visits.",
+    category: "Healthcare, Wellness & Beauty",
+    useCases: [
+      { mark: "C", title: "Consultation booking", description: "Give prospects a reason to book the consultation now." },
+      { mark: "T", title: "Treatment-plan conversion", description: "Add value to the plan without discounting the treatment." },
+      { mark: "R", title: "Repeat-visit rewards", description: "Keep clients coming back for their next treatment." },
+    ],
+  },
+  {
+    slug: "beauty-hair-skincare",
+    mark: "BH",
+    navLabel: "Beauty & Hair Care",
+    eyebrow: "For Beauty, Hair & Skin Care Businesses",
+    title: "Fill appointments. Encourage rebooking.",
+    subtitle: "Add a high-value incentive to new-client bookings and rebooking.",
+    category: "Healthcare, Wellness & Beauty",
+    useCases: [
+      { mark: "N", title: "New-client booking", description: "Give prospective clients a reason to book their first visit." },
+      { mark: "R", title: "Rebooking incentive", description: "Give clients a reason to book their next appointment before they leave." },
+      { mark: "R", title: "Referral rewards", description: "Turn happy clients into new client referrals." },
+    ],
+  },
+  {
+    slug: "yoga-studios",
+    mark: "YS",
+    navLabel: "Yoga Studios",
+    eyebrow: "For Yoga Studios",
+    title: "Convert more trials into memberships.",
+    subtitle: "Add a high-value incentive to trial classes, membership sign-ups, and referrals.",
+    category: "Healthcare, Wellness & Beauty",
+    useCases: [
+      { mark: "T", title: "Trial-class booking", description: "Give prospects a reason to try the first class." },
+      { mark: "M", title: "Membership conversion", description: "Turn a completed trial into a signed membership." },
+      { mark: "R", title: "Referral rewards", description: "Reward members who bring a friend." },
+    ],
+  },
+  {
+    slug: "dance-studios",
+    mark: "DS",
+    navLabel: "Dance Studios",
+    eyebrow: "For Dance Studios",
+    title: "Drive trial classes and enrollment.",
+    subtitle: "Add a high-value incentive to trial classes, enrollment, and referrals.",
+    category: "Healthcare, Wellness & Beauty",
+    useCases: [
+      { mark: "T", title: "Trial-class booking", description: "Give prospective students a reason to try the first class." },
+      { mark: "E", title: "Enrollment conversion", description: "Turn a trial class into a signed-up student." },
+      { mark: "R", title: "Referral rewards", description: "Reward families who refer a new student." },
+    ],
+  },
+
+  // --- Retail, Ecommerce & Products ---
+  {
+    slug: "retailers",
+    mark: "RT",
+    navLabel: "Retailers",
+    eyebrow: "For Retailers",
+    title: "Drive traffic and increase basket size.",
+    subtitle: "Add a high-value incentive to store visits, larger purchases, and repeat shopping.",
+    category: "Retail, Ecommerce & Products",
+    useCases: [
+      { mark: "S", title: "Store-traffic driver", description: "Give shoppers a reason to visit this week instead of browsing online." },
+      { mark: "B", title: "Basket-size incentive", description: "Reward purchases over a certain threshold." },
+      { mark: "R", title: "Repeat-shopper rewards", description: "Give customers a reason to come back for their next purchase." },
+    ],
+  },
+  {
+    slug: "manufacturers",
+    mark: "MF",
+    navLabel: "Manufacturers",
+    eyebrow: "For Manufacturers",
+    title: "Motivate the channel partners who sell your product.",
+    subtitle: "Add a high-value incentive to distributor and retail-partner sales performance.",
+    category: "Retail, Ecommerce & Products",
+    useCases: [
+      { mark: "C", title: "Channel partner incentive", description: "Reward distributors and retail partners for hitting sales goals." },
+      { mark: "N", title: "New-product push", description: "Give channel partners a reason to prioritize a new product launch." },
+      { mark: "L", title: "Loyalty & retention", description: "Keep your best channel partners engaged long-term." },
+    ],
+  },
+  {
+    slug: "ecommerce-online-sellers",
+    mark: "EO",
+    navLabel: "Ecommerce & Online Sellers",
+    eyebrow: "For Ecommerce & Online Sellers",
+    title: "Add checkout value. Earn the second order.",
+    subtitle: "Add a high-value incentive to checkout, post-purchase follow-up, and repeat orders.",
+    category: "Retail, Ecommerce & Products",
+    useCases: [
+      { mark: "C", title: "Checkout incentive", description: "Add value at checkout without discounting the cart." },
+      { mark: "P", title: "Post-purchase follow-up", description: "Turn a first order into a reason to come back." },
+      { mark: "R", title: "Repeat-order rewards", description: "Reward customers who place a second and third order." },
+    ],
+  },
+  {
+    slug: "direct-to-consumer-sellers",
+    mark: "DC",
+    navLabel: "Direct-to-Consumer Sellers",
+    eyebrow: "For Direct-to-Consumer Product Sellers",
+    title: "Improve first-order conversion.",
+    subtitle: "Add a high-value incentive to first-time purchases and repeat orders.",
+    category: "Retail, Ecommerce & Products",
+    useCases: [
+      { mark: "F", title: "First-order conversion", description: "Give a new visitor a reason to complete their first purchase." },
+      { mark: "R", title: "Repeat-order incentive", description: "Give customers a reason to reorder instead of switching brands." },
+      { mark: "R", title: "Referral rewards", description: "Turn happy customers into new customer referrals." },
+    ],
+  },
+
+  // --- Media, Publishing & Audience ---
+  {
+    slug: "media-companies",
+    mark: "MC",
+    navLabel: "Media Companies",
+    eyebrow: "For Media Companies",
+    title: "Grow ad sales and paid audience.",
+    subtitle: "Add a high-value incentive to new advertiser sign-ups and subscriber growth.",
+    category: "Media, Publishing & Audience",
+    useCases: [
+      { mark: "A", title: "Advertiser acquisition", description: "Give prospective advertisers a reason to book their first campaign." },
+      { mark: "S", title: "Subscriber growth", description: "Give readers or viewers a reason to subscribe." },
+      { mark: "R", title: "Renewal & retention", description: "Keep advertisers and subscribers renewing." },
+    ],
+  },
+  {
+    slug: "publishers-newsletters",
+    mark: "PN",
+    navLabel: "Publishers & Newsletters",
+    eyebrow: "For Publishers & Newsletter Businesses",
+    title: "Grow your list. Convert more readers.",
+    subtitle: "Add a high-value incentive to new subscriber sign-ups and reader conversion.",
+    category: "Media, Publishing & Audience",
+    useCases: [
+      { mark: "L", title: "List growth", description: "Give prospective subscribers a reason to sign up today." },
+      { mark: "R", title: "Reader conversion", description: "Turn a free reader into a paid subscriber." },
+      { mark: "R", title: "Retention rewards", description: "Keep subscribers renewing year after year." },
+    ],
+  },
+  {
+    slug: "audience-subscription-businesses",
+    mark: "SB",
+    navLabel: "Audience & Subscription Businesses",
+    eyebrow: "For Audience & Subscription Businesses",
+    title: "A broad incentive program for audience revenue.",
+    subtitle: "Add a high-value incentive to subscriber acquisition, conversion, and renewal, however your audience model is structured.",
+    category: "Media, Publishing & Audience",
+    useCases: [
+      { mark: "A", title: "Acquisition incentive", description: "Give prospective subscribers a reason to sign up." },
+      { mark: "C", title: "Conversion incentive", description: "Turn free users into paying subscribers." },
+      { mark: "R", title: "Renewal rewards", description: "Keep subscribers renewing instead of churning." },
+    ],
+  },
+
+  // --- Education & Membership ---
+  {
+    slug: "elementary-schools",
+    mark: "ES",
+    navLabel: "Elementary Schools",
+    eyebrow: "For Elementary Schools",
+    title: "Support fundraising and enrollment.",
+    subtitle: "Add a high-value incentive to fundraising participation and new-family enrollment.",
+    category: "Education & Membership",
+    useCases: [
+      { mark: "F", title: "Fundraising participation", description: "Give families a reason to participate in the next fundraiser." },
+      { mark: "E", title: "Enrollment incentive", description: "Give prospective families a reason to choose your school." },
+      { mark: "R", title: "Referral rewards", description: "Reward families who refer a new enrollment." },
+    ],
+  },
+  {
+    slug: "colleges-universities",
+    mark: "CU",
+    navLabel: "Colleges & Universities",
+    eyebrow: "For Colleges & Universities",
+    title: "Drive enrollment and alumni participation.",
+    subtitle: "Add a high-value incentive to prospective-student enrollment and alumni giving.",
+    category: "Education & Membership",
+    useCases: [
+      { mark: "E", title: "Enrollment incentive", description: "Give prospective students a reason to commit and enroll." },
+      { mark: "A", title: "Alumni participation", description: "Give alumni a reason to give back and stay engaged." },
+      { mark: "R", title: "Referral rewards", description: "Reward students and alumni who refer the next applicant." },
+    ],
+  },
+  {
+    slug: "schools-educational-organizations",
+    mark: "SE",
+    navLabel: "Schools & Education",
+    eyebrow: "For Schools & Educational Organizations",
+    title: "A broad incentive program for education and training.",
+    subtitle: "Add a high-value incentive to enrollment, attendance, and referrals, however your organization is structured.",
+    category: "Education & Membership",
+    useCases: [
+      { mark: "E", title: "Enrollment incentive", description: "Give prospective students or families a reason to enroll." },
+      { mark: "A", title: "Attendance incentive", description: "Encourage consistent attendance and participation." },
+      { mark: "R", title: "Referral rewards", description: "Reward referrals that bring in new students." },
+    ],
+  },
+  {
+    slug: "clubs-associations",
+    mark: "CA",
+    navLabel: "Clubs & Associations",
+    eyebrow: "For Clubs & Associations",
+    title: "Grow membership. Reduce churn.",
+    subtitle: "Add a high-value incentive to new-member sign-ups and renewal.",
+    category: "Education & Membership",
+    useCases: [
+      { mark: "N", title: "New-member sign-up", description: "Give prospective members a reason to join now." },
+      { mark: "R", title: "Renewal incentive", description: "Keep renewal rates high with a relevant reward." },
+      { mark: "R", title: "Referral rewards", description: "Reward members who bring in a new member." },
+    ],
+  },
+  {
+    slug: "membership-organizations",
+    mark: "MO",
+    navLabel: "Membership Organizations",
+    eyebrow: "For Membership Organizations",
+    title: "Grow and retain recurring membership.",
+    subtitle: "Add a high-value incentive to new sign-ups, renewals, and referrals.",
+    category: "Education & Membership",
+    useCases: [
+      { mark: "N", title: "New-member incentive", description: "Give prospective members a reason to join." },
+      { mark: "R", title: "Renewal rewards", description: "Keep members renewing year after year." },
+      { mark: "R", title: "Referral program", description: "Turn members into your best recruiting channel." },
+    ],
+  },
+
+  // --- Network & Direct Selling ---
+  {
+    slug: "direct-selling-organizations",
+    mark: "DO",
+    navLabel: "Direct Selling Organizations",
+    eyebrow: "For Direct Selling Organizations",
+    title: "Support your direct and social selling teams.",
+    subtitle: "Add a high-value incentive across prospecting, parties or demos, and customer retention.",
+    category: "Network & Direct Selling",
+    useCases: [
+      { mark: "P", title: "Prospecting incentive", description: "Give prospects a reason to attend a party, demo, or presentation." },
+      { mark: "T", title: "Team activation", description: "Equip your sellers with an approved campaign to share." },
+      { mark: "C", title: "Customer retention", description: "Reward repeat customers and reorders." },
+    ],
+  },
+
+  // --- Full-guide industries added later ---
+  {
+    slug: "chiropractors",
+    mark: "CH",
+    navLabel: "Chiropractors",
+    eyebrow: "For Chiropractors",
+    title: "Attract more patients without changing clinical care.",
+    subtitle: "Reward patient satisfaction, treatment plan acceptance, and practice milestones.",
+    category: "Healthcare, Wellness & Beauty",
+    useCases: [
+      { mark: "P", title: "Patient satisfaction", description: "Tie incentives to patient review scores and satisfaction surveys." },
+      { mark: "T", title: "Treatment plan acceptance", description: "Recognize staff who help patients say yes to recommended care." },
+      { mark: "M", title: "Team milestones", description: "Celebrate tenure, certifications, and practice growth together." },
+    ],
+  },
+  {
+    slug: "mortgage-brokers",
+    mark: "MB",
+    navLabel: "Mortgage Brokers",
+    eyebrow: "For Mortgage Brokers & Loan Officers",
+    title: "Generate more mortgage consultations.",
+    subtitle: "Reward borrower engagement, closings, and long-term relationships.",
+    category: "Financial & Professional Services",
+    useCases: [
+      { mark: "L", title: "Lead engagement", description: "Give borrowers a reason to start and continue a conversation." },
+      { mark: "C", title: "Closing milestones", description: "Mark completed consultations and closings with a welcome experience." },
+      { mark: "R", title: "Borrower retention", description: "Stay in touch with past borrowers around anniversaries and referrals." },
+    ],
+  },
+  {
+    slug: "financial-advisors",
+    mark: "FA",
+    navLabel: "Financial Advisors",
+    eyebrow: "For Financial Advisors & RIAs",
+    title: "Attract more prospective clients.",
+    subtitle: "Reward workshop attendance, new-client welcomes, and long-term client relationships.",
+    category: "Financial & Professional Services",
+    useCases: [
+      { mark: "W", title: "Workshop attendance", description: "Give a reason to attend the educational event, not just register." },
+      { mark: "N", title: "New-client welcome", description: "Mark a new planning relationship after an agreed milestone." },
+      { mark: "R", title: "Client retention", description: "Stay connected between annual reviews and life events." },
+    ],
+  },
+  {
+    slug: "home-improvement-contractors",
+    mark: "HC",
+    navLabel: "Home Improvement Contractors",
+    eyebrow: "For Home Improvement Contractors",
+    title: "Win more projects without discounting the work.",
+    subtitle: "Reward design consultations, signed proposals, and completed-project relationships.",
+    category: "Home Services & Contractors",
+    useCases: [
+      { mark: "C", title: "Consultation booking", description: "Give homeowners a reason to book the design consultation." },
+      { mark: "W", title: "Winning the bid", description: "Add value to the proposal without cutting your price." },
+      { mark: "R", title: "Referral rewards", description: "Turn a finished project into your next referral." },
+    ],
+  },
+
+  // --- Nonprofit & Fundraising ---
+  {
+    slug: "nonprofits-charitable",
+    mark: "NP",
+    navLabel: "Nonprofits & Charitable Organizations",
+    eyebrow: "For Nonprofits & Charitable Organizations",
+    title: "Increase donor participation.",
+    subtitle: "Add a high-value incentive to donor acquisition, campaign participation, and reactivation.",
+    category: "Nonprofit & Fundraising",
+    useCases: [
+      { mark: "D", title: "Donor acquisition", description: "Give prospective donors a reason to give for the first time." },
+      { mark: "C", title: "Campaign participation", description: "Boost participation in a specific giving campaign." },
+      { mark: "D", title: "Donor reactivation", description: "Reconnect with lapsed donors with a relevant incentive." },
+    ],
+  },
+  {
+    slug: "fundraising-organizations",
+    mark: "FR",
+    navLabel: "Fundraising Organizations",
+    eyebrow: "For Fundraising Organizations",
+    title: "Boost participation across every campaign.",
+    subtitle: "Add a high-value incentive to participant sign-ups, fundraising milestones, and donor engagement.",
+    category: "Nonprofit & Fundraising",
+    useCases: [
+      { mark: "P", title: "Participant sign-up", description: "Give prospective participants a reason to join the campaign." },
+      { mark: "M", title: "Milestone incentive", description: "Reward participants who hit a fundraising milestone." },
+      { mark: "D", title: "Donor engagement", description: "Keep donors engaged throughout the campaign." },
     ],
   },
 ];
@@ -176,3 +900,26 @@ export const INDUSTRIES: Industry[] = [
 export function getIndustryBySlug(slug: string | undefined): Industry | undefined {
   return INDUSTRIES.find((i) => i.slug === slug);
 }
+
+const FEATURED_SLUGS = [
+  "insurance-agents",
+  "real-estate",
+  "travel-agencies",
+  "automotive",
+  "marketing-agencies",
+  "tax-accountants",
+  "dentistry",
+  "fitness",
+  "timeshare",
+  "travel-vacation-clubs",
+  "call-centers",
+  "network-marketing-mlm",
+  "chiropractors",
+  "mortgage-brokers",
+  "financial-advisors",
+  "home-improvement-contractors",
+];
+
+export const FEATURED_INDUSTRIES = FEATURED_SLUGS.map((slug) =>
+  INDUSTRIES.find((i) => i.slug === slug)
+).filter((i): i is Industry => Boolean(i));

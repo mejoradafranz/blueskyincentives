@@ -3,7 +3,7 @@ import { Hero } from "../../components/marketing/Hero";
 import { Section } from "../../components/marketing/Section";
 import { FeatureCard } from "../../components/marketing/FeatureCard";
 import { Button } from "../../components/ui/Button";
-import { INDUSTRIES } from "../../data/industries";
+import { FEATURED_INDUSTRIES } from "../../data/industries";
 import { usePageTitle } from "../../hooks/usePageTitle";
 
 const HOW_IT_WORKS = [
@@ -42,7 +42,7 @@ export function Industries() {
 
       <Section>
         <div className="feature-grid">
-          {INDUSTRIES.map((i) => (
+          {FEATURED_INDUSTRIES.map((i) => (
             <Link key={i.slug} to={`/industries/${i.slug}`} className="feature-card-link">
               <FeatureCard
                 mark={i.mark}
@@ -51,6 +51,11 @@ export function Industries() {
               />
             </Link>
           ))}
+        </div>
+        <div style={{ display: "flex", justifyContent: "center", marginTop: 24 }}>
+          <Link to="/industries/all">
+            <Button variant="secondary">See All Industries &amp; Use Cases</Button>
+          </Link>
         </div>
       </Section>
 

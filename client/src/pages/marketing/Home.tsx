@@ -18,7 +18,7 @@ import { MoneyBackGuarantee } from "../../components/marketing/MoneyBackGuarante
 import { HelpOptions } from "../../components/marketing/HelpOptions";
 import { Button } from "../../components/ui/Button";
 import { usePageTitle } from "../../hooks/usePageTitle";
-import heroHomeImage from "../../assets/hero-home.jpg";
+import heroHomeImage from "../../assets/hero-home-sales-event.jpg";
 
 export function Home() {
   usePageTitle();
@@ -26,7 +26,7 @@ export function Home() {
     <>
       <ImageHero
         image={heroHomeImage}
-        imageAlt="A hotel front desk associate helping guests check in"
+        imageAlt="A sales associate handing a customer a vacation certificate at checkout"
         eyebrow="The Future of Incentive Marketing Is Here"
         title={
           <>
@@ -39,11 +39,16 @@ export function Home() {
         }
         subtitle="Add high-value incentives to your marketing—without discounting your product or fulfilling rewards yourself."
         actions={
-          <Link to="/contact">
-            <Button>
-              Get Started <ArrowRightIcon />
-            </Button>
-          </Link>
+          <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
+            <Link to="/demo">
+              <Button>
+                Watch the Instant Demo <ArrowRightIcon />
+              </Button>
+            </Link>
+            <Link to="/contact">
+              <Button variant="secondary">Start Risk-Free</Button>
+            </Link>
+          </div>
         }
       />
 

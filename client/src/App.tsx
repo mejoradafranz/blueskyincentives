@@ -10,6 +10,7 @@ import { Home } from "./pages/marketing/Home";
 import { About } from "./pages/marketing/About";
 import { Programs } from "./pages/marketing/Programs";
 import { Industries } from "./pages/marketing/Industries";
+import { AllIndustriesUseCases } from "./pages/marketing/AllIndustriesUseCases";
 import { IndustryDetail } from "./pages/marketing/IndustryDetail";
 import { InsuranceAgents } from "./pages/marketing/InsuranceAgents";
 import { RealEstate } from "./pages/marketing/RealEstate";
@@ -20,6 +21,13 @@ import { TaxAccountants } from "./pages/marketing/TaxAccountants";
 import { Dentistry } from "./pages/marketing/Dentistry";
 import { Fitness } from "./pages/marketing/Fitness";
 import { Timeshare } from "./pages/marketing/Timeshare";
+import { TravelVacationClubs } from "./pages/marketing/TravelVacationClubs";
+import { CallCenters } from "./pages/marketing/CallCenters";
+import { NetworkMarketingMlm } from "./pages/marketing/NetworkMarketingMlm";
+import { Chiropractors } from "./pages/marketing/Chiropractors";
+import { MortgageBrokers } from "./pages/marketing/MortgageBrokers";
+import { FinancialAdvisors } from "./pages/marketing/FinancialAdvisors";
+import { HomeImprovementContractors } from "./pages/marketing/HomeImprovementContractors";
 import { Integrations } from "./pages/marketing/Integrations";
 import { Demo } from "./pages/marketing/Demo";
 import { HowItWorks } from "./pages/marketing/HowItWorks";
@@ -62,6 +70,7 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/programs" element={<Programs />} />
           <Route path="/industries" element={<Industries />} />
+          <Route path="/industries/all" element={<AllIndustriesUseCases />} />
           <Route path="/industries/insurance-agents" element={<InsuranceAgents />} />
           <Route path="/industries/real-estate" element={<RealEstate />} />
           <Route path="/industries/travel-agencies" element={<TravelAgencies />} />
@@ -71,6 +80,13 @@ export default function App() {
           <Route path="/industries/dentistry" element={<Dentistry />} />
           <Route path="/industries/fitness" element={<Fitness />} />
           <Route path="/industries/timeshare" element={<Timeshare />} />
+          <Route path="/industries/travel-vacation-clubs" element={<TravelVacationClubs />} />
+          <Route path="/industries/call-centers" element={<CallCenters />} />
+          <Route path="/industries/network-marketing-mlm" element={<NetworkMarketingMlm />} />
+          <Route path="/industries/chiropractors" element={<Chiropractors />} />
+          <Route path="/industries/mortgage-brokers" element={<MortgageBrokers />} />
+          <Route path="/industries/financial-advisors" element={<FinancialAdvisors />} />
+          <Route path="/industries/home-improvement-contractors" element={<HomeImprovementContractors />} />
           <Route path="/industries/:slug" element={<IndustryDetail />} />
           <Route path="/integrations" element={<Integrations />} />
           <Route path="/demo" element={<Demo />} />
